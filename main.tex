@@ -1,7 +1,18 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[dutch]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{textcomp}
 
-\title{Voorstel spectraallijn}
+\newcommand{\Ntot}{N_{\mathrm{tot}}}
+\newcommand{\um}{\,\textmu m}
+
+\title{Onderzoeksvoorstel: oplossend vermogen van een tralie-monochromator}
 \author{}
 \date{\today}
 
@@ -9,7 +20,132 @@
 
 \maketitle
 
-\section{Introduction}
-Hoi :)
-h
+\section*{Wetenschappelijke samenvatting}
+
+Een tralie-monochromator scheidt twee spectraallijnen alleen als hun golflengteverschil groter is dan $\Delta\lambda = \lambda/R$. De theorie geeft als bovengrens $R_{\mathrm{theor}} = m\Ntot$, met $m$ de orde en $\Ntot$ het aantal belichte tralielijnen. In de praktijk is het gemeten $R$ kleiner, maar welke factor dan de grens bepaalt, is niet vanzelfsprekend. Wij onderzoeken hoe het gemeten oplossend vermogen afhangt van de orde $m$, het aantal belichte lijnen en de breedte van de ingangsspleet, en vergelijken dat met $m\Ntot$.
+
+We gebruiken de monochromatoropstelling met een Na-lamp en een Hg-lamp. Het Na-doublet (589,0 en 589,6\,nm) vraagt $R \approx 990$, de gele Hg-lijnen (577,0 en 579,1\,nm) vragen $R \approx 275$. Met een verstelbaar diafragma direct voor het tralie stellen we de bundelbreedte $W$ in, en daarmee $\Ntot = NW$. We vergelijken tralies van 300 en 600 lijnen/mm met een stukje cd (ongeveer 625 lijnen/mm). De camera legt het lijnprofiel vast: de intensiteit als functie van de positie dwars op de lijn. Uit de breedte van dat profiel volgt de kleinste scheidbare $\delta\lambda$ en daarmee $R_{\mathrm{gemeten}} = \lambda/\delta\lambda$.
+
+Een Python-simulatie berekent het verwachte lijnprofiel uit drie bijdragen: de diffractie aan het belichte deel van het tralie, het beeld van de spleet en de pixelgrootte. Zo voorspellen we bij welke $W$ en spleetbreedte $s$ het doublet net gescheiden wordt.
+
+We verwachten dat $R$ evenredig is met $mW$ zolang de bundel smal is, en dat $R$ bij brede bundels afvlakt op een plateau dat door de spleet en de camera wordt bepaald. Voor de cd verwachten we een lager $R$, door een minder regelmatige spoorafstand en een niet volmaakt vlak oppervlak.
+
+\section*{Beschrijving van het voorgestelde onderzoek}
+
+\paragraph{Onderzoeksvraag.} Hoe hangt het gemeten oplossend vermogen $R = \lambda/\delta\lambda$ van een tralie-monochromator af van de orde $m$, het aantal belichte tralielijnen $\Ntot$ en de spleetbreedte $s$, en wanneer bereikt het de theoretische grens $m\Ntot$?
+
+\paragraph{Theorie.} Een lijn op de camera heeft een eindige breedte door drie bijdragen. Elk geeft een eigen grens aan $R$:
+\begin{equation}
+R_{\mathrm{diff}} = m N W, \qquad
+R_{\mathrm{spleet}} \approx \frac{m N f_1 \lambda}{s}, \qquad
+R_{\mathrm{pixel}} \approx \frac{m N f_2 \lambda}{p}.
+\end{equation}
+Hierin is $N$ het aantal lijnen per mm, $W$ de bundelbreedte op het tralie, $f_1$ en $f_2$ de brandpuntsafstanden en $p$ de pixelgrootte (cos-factoren weggelaten). Met de volle bundel ($W \approx 25$\,mm) is $m\Ntot \approx 15\,000$, dus dan begrenzen de spleet en de camera $R$, niet het tralie. Daarom maken we $W$ klein en instelbaar. De kleinste bijdrage bepaalt $R$; de simulatie combineert ze exact door convolutie.
+
+\paragraph{Opstelling.} De standaard monochromatoropstelling: lamp, ingangsspleet in het brandpunt van $f_1$, tralie op draaitafel, $f_2$ en de Thorlabs-camera in het brandvlak. Nieuw is een verstelbaar diafragma (tweede spleet) direct voor het tralie, evenwijdig aan de tralielijnen. Daarmee is $\Ntot = NW$. $W$ meten we met een schuifmaat, $s$ met de micrometer van de spleet. Beide kalibreren we met de diffractie van de uitlijnlaser.
+
+\paragraph{Proof of concept.} Met $f_1 = f_2 = 200$\,mm (aanname) gelden de voorspellingen in tabel~\ref{tab:poc}.
+
+\begin{table}[h]
+\centering
+\caption{Voorspelde kritische bundelbreedte $W_{\mathrm{krit}}$ en afstand van het Na-doublet op de camera ($f_2 = 200$\,mm).}
+\label{tab:poc}
+\begin{tabular}{lcccc}
+\toprule
+Tralie & $m$ & $W_{\mathrm{krit}}$ Na (mm) & $W_{\mathrm{krit}}$ Hg-geel (mm) & Afstand doublet (\textmu m) \\
+\midrule
+300 lijnen/mm & 1 & 3,3 & 0,92 & 36 \\
+300 lijnen/mm & 2 & 1,6 & 0,46 & 72 \\
+600 lijnen/mm & 1 & 1,6 & 0,46 & 72 \\
+600 lijnen/mm & 2 & 0,82 & 0,23 & 143 \\
+cd ($\sim$625/mm) & 1 & 1,6 & 0,44 & 75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+De kritische bundelbreedtes liggen tussen 0,2 en 3,3\,mm en zijn met een spleet goed in te stellen. Het doublet ligt 7 tot 28 pixels uit elkaar (bij $p = 5{,}2$\um), dus de camera kan het meten. De spleet moet dan wel smaller zijn dan ongeveer 36\um\ (300/mm, $m = 1$) tot 72\um\ (600/mm, $m = 1$).
+
+\paragraph{Meetplan.} Per instelling maken we drie opnames (tabel~\ref{tab:meetplan}).
+
+\begin{table}[h]
+\centering
+\caption{Meetseries.}
+\label{tab:meetplan}
+\small
+\begin{tabularx}{\textwidth}{lXlXl}
+\toprule
+Serie & Wat varieert & Wat vast staat & Lijnen & Opnames \\
+\midrule
+A: bundelbreedte & $W$ in 7 stappen, 0,3 tot 6\,mm & $s \approx 20$\um & Na en Hg; 300 en 600/mm; $m = 1, 2$ & 84 per lamp \\
+B: spleetbreedte & $s$ in 6 stappen, 20 tot 200\um & volle bundel & Na en Hg; 600/mm; $m = 1$ & 36 \\
+C: cd & $W$ in 4 stappen & $s \approx 20$\um & Na; $m = 1$ (en 2) & 12 tot 24 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Een opname met aflezing kost ongeveer 2 minuten, dus de opnames samen kosten ruim 7 uur. Tralie wisselen en opnieuw uitlijnen kost ongeveer 45 minuten per keer. De cd ijken we eerst met de laser ($d$ uit de eerste-orde hoek). We gebruiken een hele cd met een masker, zodat we niet hoeven te knippen; het belichte stuk is klein genoeg om vlak te zijn.
+
+\paragraph{Analyse.} Per opname middelen we de pixelrijen over de lijnhoogte tot een profiel $I(x)$. We kalibreren de dispersie in de opstelling zelf met de bekende afstand van de gele Hg-lijnen (2,11\,nm). Zo valt de onzekerheid in $f_2$ weg. Op het profiel fitten we (\texttt{scipy curve\_fit}) het gesimuleerde model van twee lijnen met vaste golflengteverhouding; vrije parameters zijn positie, amplitude en breedte. Uit de gefitte breedte volgt $\delta\lambda$ en $R_{\mathrm{gemeten}}$. De onzekerheid komt uit de fit en de spreiding over de drie herhalingen. Daarnaast bepalen we de dipdiepte tussen de twee pieken; bij een dip onder 81\,\% van het maximum noemen we het doublet gescheiden (Rayleigh-criterium).
+
+We plotten $R_{\mathrm{gemeten}}$ tegen $mNW$ voor alle tralies en ordes in \'e\'en figuur. Bij kleine $W$ verwachten we een rechte lijn door de oorsprong met helling 1 (Rayleigh); die helling toetsen we met een gewogen lineaire fit en een $\chi^2$-test. Het plateau bij grote $W$ vergelijken we met de voorspelde $R_{\mathrm{spleet}}$ uit serie B.
+
+\paragraph{Simulatie.} In Python berekenen we het lijnprofiel als de traliefunctie $\left[\sin(\Ntot\delta/2)/\sin(\delta/2)\right]^2$, met $\delta$ het faseverschil tussen naburige lijnen. Dat profiel convolueren we met het spleetbeeld (breedte $s f_2/f_1$) en integreren we over de pixels. Voor Na tellen we twee lijnen op met intensiteitsverhouding D2\,:\,D1 $\approx$ 2\,:\,1. De simulatie levert de voorspelde $W_{\mathrm{krit}}$ en $s_{\mathrm{krit}}$, en het model voor de fit.
+
+\paragraph{Verwacht resultaat.} Een grafiek van $R$ tegen $mNW$ met een lineair, diffractiebegrensd deel en een plateau, plus de grens $W_{\mathrm{krit}}$ waarbij het Na-doublet zichtbaar splitst. Voor de cd verwachten we dezelfde trend met een lager plateau.
+
+\section*{Tijdspad}
+
+Harde deadlines zijn het voorstel op 20 december en het eindverslag op de vrijdag voor week 5. De exacte TU-dagen vullen we in uit het rooster op Brightspace.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{lXl}
+\toprule
+Wanneer & Activiteit & Deadline \\
+\midrule
+14--18 dec & Simulatie v1 ($W_{\mathrm{krit}}$, $s_{\mathrm{krit}}$); proefmeting: past een diafragma voor het tralie, hoe ziet het doublet eruit op de camera & Zacht: voorstel af 18 dec \\
+20 dec & Voorstel inleveren & Hard \\
+TU-dag 1 & Uitlijnen met laser, $W$ en $s$ ijken, serie B & Zacht: serie B geanalyseerd \\
+TU-dag 2 & Serie A met 600 lijnen/mm, Na en Hg, $m = 1$ en 2 & \\
+TU-dag 3 & Serie A met 300 lijnen/mm; cd ijken met laser, serie C & Zacht: alle ruwe data binnen \\
+TU-dag 4 & Reserve: mislukte of afwijkende metingen herhalen; analyse en fits & \\
+Daarna & Draft schrijven (RevTeX), peer feedback verwerken & Draft volgens rooster \\
+Vrijdag v\'o\'or week 5 & Eindverslag inleveren & Hard \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Knelpunten en buffer.} Te weinig licht bij smalle spleet en smalle bundel kan langere belichtingstijden vragen; we plannen daarvoor TU-dag 4 als reserve. Als de cd geen bruikbaar spectrum geeft, vervalt serie C en blijft de hoofdvraag over. Uitlijnen na een traliewissel (circa 45 minuten) is in de dagplanning meegenomen. Extra meetmaandagen vragen we tijdig aan.
+
+\section*{Veiligheidsaspecten}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Risico & Maatregel \\
+\midrule
+Hete spectraallampen & Alleen aan de steel vastpakken, laten afkoelen voor verplaatsen, uitzetten als niet nodig \\
+UV-straling Hg-lamp, fel licht & Niet direct in de lamp of de spleet kijken; lamp afschermen; bundel alleen op scherm of camera \\
+Uitlijnlaser & Bundel niet op ooghoogte, geen reflecterende sieraden, nooit in de bundel of de reflectie van het tralie kijken \\
+Gebroken lamp (Hg of Na) & Niet aanraken, ruimte verlaten, direct de assistent waarschuwen \\
+Scherpe randen cd & Hele cd met masker gebruiken in plaats van knippen of breken \\
+Schade aan tralies en lenzen & Alleen aan de behuizing vastpakken, optisch vlak niet aanraken, componenten vastzetten op het breadboard \\
+Struikelen in verduisterde ruimte & Kabels langs de tafelrand, tafel opgeruimd, niets los op de rand \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------
+% AANNAMES OM TE CONTROLEREN (niet inleveren, alleen voor ons):
+% - f1 en f2 aangenomen 200 mm; welke lenzen en diameters zijn er?
+% - pixelgrootte camera aangenomen 5,2 um; welk Thorlabs-model?
+% - is er een tweede verstelbare spleet/diafragma voor het tralie?
+% - heeft de ingangsspleet een micrometer, kleinste stand?
+% - mag een cd (met masker) op de draaitafel?
+% - is er een 300 lijnen/mm-tralie naast 600 lijnen/mm?
+% - welke dagen zijn TU-dagen, extra meten op maandag?
+% - woorden tellen: samenvatting max 300, beschrijving max 750
+% ---------------------------------------------------------------
+
 \end{document}
