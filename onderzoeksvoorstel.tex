@@ -8,6 +8,14 @@
 \usepackage{tabularx}
 \usepackage{graphicx}
 \usepackage{textcomp}
+\usepackage{graphicx}   % Include figure files
+\usepackage{dcolumn}    % Align table columns on decimal point
+\usepackage{bm}         % bold math
+\usepackage{natbib}
+\usepackage{float}
+\usepackage{comment}
+\usepackage{blindtext}  % generate lorem ipsum
+\usepackage{url}
 
 \newcommand{\Ntot}{N_{\mathrm{tot}}}
 \newcommand{\um}{\,\textmu m}
@@ -20,8 +28,6 @@
 \begin{document}
 
 
-
-
 %Titel van het onderzoeksvoorstel:
 \title{Onderzoeksvoorstel: oplossend vermogen van een tralie-monochromator}
 \maketitle
@@ -29,169 +35,102 @@
 
 %Wetenschappelijke samenvatting van het onderzoek:
 \section*{Abstract}
-
-Geef een wetenschappelijke samenvatting van je onderzoeksvoorstel (onderwerp, aanpak en verwachtte resultaat) in niet meer 300 woorden. Zorg voor een informatief en relevante samenvatting. De samenvatting moet helder beschrijven wat je gaat onderzoeken, waarom je dat gaat onderzoeken en welke resultaten je verwacht te vinden.
-
+In een tralie-monochromator opstellig wordt gebruik gemaakt van lenzen om naar de spectraallijnen van het uitgezonden licht te kijken. Het is hierbij van belang dat de spectraallijnen te onderscheiden zijn. Vanwege de prijs van lenzen, is het echter niet altijd mogelijk om veel verschillende lezen aan te schaffen, hierdoor wordt er in dit experiment gekeken welke combinatie van lenssterkten (ergo, welke waarden van de variabelen) leidt tot een $R_{exp}$ dat zo dicht mogelijk bij de theoretische bovengrens $R_{theor}$ komt. Hierbij veranderen de lenssterkten en hoek van de tralie zodanig dat deze de bundelbreedte $W$, orde $m$ hoeken $\alpha$ en $\phi$, veranderen die direct invloed hebben op $R_{exp}$. Onderzoekers die met een monochromator willen werken zullen dan niet hun budget uitgeven aan een suboptimale combinatie lenzen. De twee lenssterkes corresponderen met brandpuntsafstanden $f_1$, tussen de spleet en collimatorlens, en $f_2$ tussen de afbeeldlens en de camera. De verwachting is dat een grotere $f_1$ voor een hogere onderscheidend vermogen R zorgt, met als gevolg dat de intensiteit van het licht daalt. Een grotere $f_2$ spreidt het beeld van spectraallijnen over een grotere hoeveelheid pixels, maar zal tegelijkertijd de lijnen zelf breder maken en minder ordes beschikbaar stellen om gemeten te worden. De afweging lijkt dus in het voordeel te zijn van een $f_1$ dat groter is dan $f_2$, omdat er enkel voldoende intensiteit nodig is om de spectraallijnen te zien, terwijl de consequenties van $f_2$ te groot maken een veel grotere verlaging van $R_{exp}$ kan veroorzaken. Het verwachte resultaat is dus dat de verhouding $f_1$/$f_2$ bij onze optimale keuze van lenzen groter dan 1 is, wat voor het hoogste $R_{exp}$ zal zorgen.
 
 
-\section*{Uitgebreide beschrijving van het voorgestelde onderzoek}
-Beschrijving van het voorgestelde onderzoek:
-
-Beschrijf het voorgestelde onderzoek zo goed mogelijk binnen het gestelde aantal woorden. Het maximumaantal woorden is 750, op niet meer dan twee pagina’s. Het woordaantal omvat tekst, referenties, voetnoten en bijschriften. Het kan helpen om proof of concept toe te voegen waarin je laat zien dat wat je wilt haalbaar is. Geef ook aan hoe je de data gaat analyseren (niet alleen dat je python gaat gebruiken).
-
-Het doel van dit onderzoek is om $R_{exp}$ zo dicht mogelijk bij $R_{theoretisch}$ te krijgen, opdat de meest nauwkeurige bepaling van de golflengte $\lambda$ gemeten kan worden.
+%Geef een wetenschappelijke samenvatting van je onderzoeksvoorstel (onderwerp, aanpak en verwachtte resultaat) in niet meer 300 woorden. Zorg voor een informatief en relevante samenvatting. De samenvatting moet helder beschrijven wat je gaat onderzoeken, waarom je dat gaat onderzoeken en welke resultaten je verwacht te vinden.
 
 
--Theorie
-tekst over constructieve interferentie
 
-Tekst over $R_{exp}$
-Het is wel zo dat het oplossend vermogen R afhangt van de golflengte die je wilt gaan meten, de nauwkeurigheid hangt namelijk af van de overig pieken die afgebeeld worden. Bij dit onderzoek is het dus belangrijk om dit in gedachten te houden en eventueel de handigste/beste golflengte te kiezen voor het doel om de beste experimentele R te krijgen bij de theoretische R.
+\section*{Voorgestelde onderzoek}
+%Beschrijving van het voorgestelde onderzoek:
 
--Methode
 
-Om te beginnen willen we de tralieconstante bepalen van onze cd/dvd. Dit doen we door gebruik te maken van een laser met een bekende golflengte.
+De tralie-monochromator is een optische opstelling waarbij individuele spectraallijnen van een lichtbron geïsoleerd kunnen worden. Hierdoor kunnen de verschillende golflengtes, waaruit het licht van onder andere een kwik- of natriumlamp gecomponeerd is, onderzocht worden. Echter is de resolutie van het geproduceerde beeld dat de camera registreert lang niet altijd hoog genoeg om te onderscheiden wanneer er sprake is van één spectraallijn of twee verschillende die erg dichtbij elkaar zitten. Daarnaast bieden de hoge kosten van lenzen niet altijd de mogelijkheid om bij tegenvallende resultaten nieuwe aan te schaffen. Een oplossing hiervoor is om in dit experiment telkens de lenzen in Figuur 1 om te wisselen uit een selectie met verschillende  brandpuntsafstanden, en daarmee een optimale configuratie op basis van de hoogste resolutie te suggereren om kosten te besparen. Het doel van dit onderzoek is daarom om het experimentele 'oplossend vermogen' $R_{exp}$ zo dicht mogelijk bij het theoretische maximum $R_{theor}$ te krijgen. Hierbij wordt voornamelijk gekeken naar de invloed van verschillende lenzen op de bijdragen van R, waarvan ieder een eigen grens aan die waarde geeft. De onderzoeksvraag luidt:
+
+Met welke combinatie van lenssterkten komt het gemeten oplossend vermogen het dichtst bij het theoretisch maximum?\\
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{Figures/Opstelling11_cropped.png}
+\caption{Meetopstelling van de monochromator}
+\label{fig:opstelling}
+\end{figure}
+
+Zie Figuur \ref{fig:opstelling}: In deze opstelling definiëren we $\alpha$ als de invallende hoek bij de 0-de orde stand. De 0-de orde kan herkend worden doordat het licht zonder enige diffractie gereflecteerd wordt, zoals bij een spiegel, de spectraallijn zal hierdoor de hoogste intensiteit hebben en het meest lijken op wit. De $\phi$ is de hoek die we toevoegen aan de $\alpha$, elke aflezing van de invallende hoek $i$ voldoet dus aan $i = \alpha + \phi$ en de uitvallende hoek aan $u = \alpha - \phi$.\\
+
+Het oplossend vermogen wordt gekarakteriseerd door de dimensieloze grootheid $R$:
 \begin{equation}
-    d(\sin(\alpha+\phi) - \sin(\alpha-\phi)) = m\lambda
+    R_{exp} = \frac{\bar{\lambda}}{\Delta\lambda} \leq \min(R_{spleet}, R_{pixel}, R_{theor})
 \end{equation}
 \begin{equation}
-    d = \frac{m\lambda}{2\cos(\alpha)\sin(\phi))}
+R_{\mathrm{spleet}} = \frac{m N f_1 \lambda}{s\cos(i)}, \qquad
+R_{\mathrm{pixel}} = \frac{m N f_2 \lambda}{p\cos(u)}.
+\end{equation}
+Waarbij $N$ de tralieconstante [nm$^{-1}$] is, $m$ de orde (= 0, $\pm$1, $\pm$2, $\pm$3...), $f_1$ de brandpuntsafstand van de collimator [nm], $f_2$ de brandpuntsafstand van de afbeeldlens [nm], $\lambda$ [nm] de golflengte en $\Delta\lambda$ het minimale golflengteverschil [nm] van twee spectraallijnen die we net kunnen onderscheiden. De spleetbreedte en pixelbreedte zijn gegeven door $s$ [nm] en $p$ [nm] respectievelijk. In de eerste vergelijking. In de tweede vergelijking wordt gekeken naar de variabelen in de bijdragen van $R_{exp}$, namelijk de brandpuntsafstanden van de lenzen, de spleetbreedte en de hoek (en daarbij de orde). De tralie en de lamp worden constant gehouden.
+
+De theoretische bovengrens wordt gegeven door:
+
+\begin{equation}
+    R_{theor} = \frac{\lambda}{\Delta\lambda} = mN_{tot} =  \frac{mW}{d}
+\end{equation}
+
+waarin $\lambda$ de golflengte [nm], $\Delta\lambda$ het minimale golflengteverschil van twee spectraallijnen die net te onderscheiden zijn [nm], $m$ de orde van de spectraallijnen, $N_{tot}$ het totaal aantal tralielijnen dat meedoet in het interferentie proces, W de bundelbreedte [nm] gemeten op de tralie en d [$\mu$m] de tralieconstante.  \\
+
+%Experimenteel bepalen we $R_{exp}$ = $\bar\lambda/\Delta\lambda$ met een piekenpaar dat net nog te onderscheiden is, waarbij $\bar{\lambda}$ het gemiddelde van de twee pieken is. Omdat de spleetbreedte een vrijwel constante $\Delta\lambda$ oplegt, kan $R_{exp}$ met $\lambda$ variëren. We kiezen daarom een geschikt dicht piekenpaar (zoals het Na-doublet) om $R_{exp}$ te vergelijken met de theoretische R. Hiernaast heeft ook de camera een effect op het oplossend vermogen, in de vorm van de pixelgrootte van de sensor, maar deze blijft in dit experiment constant.
+
+
+%Onze verwachting is dat de spleetbreedte het meeste effect zal hebben voor een relatief "brede" spleetbreedte en naarmate deze breedte smaller wordt de overige variabelen een grotere rol gaan spelen. Bij een brede spleetbreedte is de bundelbreedte van het licht namelijk breed genoeg dat twee pieken van verschillende golflengtes gaan overlappen, waardoor ze niet meer te onderscheiden zijn, maar naarmate deze breedte te smal wordt neemt de intensiteit zoveel af dat de camera niks meer vastlegt.
+
+%Echter wanneer de spleetbreedte zijn 'optimum' heeft bereikt wordt verwacht dat de verhouding tussen de brandpuntafstand van de collimerende lens en de beeldlens het belangrijkste zijn.
+
+
+%-Bepaling lambda, bepaling Delta lambda, (bepaling tralieconstante?), spleetbreedte en bundelbreedte
+
+
+
+Voor het bepalen van de tralieconstante van de tralie, wordt er gekeken naar de hoeken waarbij constructieve interferentie plaatsvindt. Hierbij wordt gebruik gemaakt van een laser met een bekende golflengte in de opstelling van figuur \ref{fig:opstelling}.
+\begin{equation}
+    d = -\frac{m\lambda}{2\cos(\alpha)\sin(\phi))}
 \end{equation}
 \begin{equation}
     N = \frac{1}{d}
 \end{equation}
-hierbij is d de afstand tussen de spleten in nm, lambda de golflengte in nm, m de orde, (=0,1,2,3...) en N de tralieconstante.
+hierbij is $d$ [nm] de afstand tussen de spleten, $\lambda$ [nm] de golflengte, m de orde (= 0, $\pm$1, $\pm$2, $\pm$3...), en N [nm$^{-1}$] de inverse van de tralieconstante.
 
-Als dit berekend is kunnen we dezelfde formules gaan gebruiken om de golflengtes te bepalen.
+Als dit berekend is kunnen we voor de lamp dezelfde formules gebruiken om de golflengtes van spectraallijnen te bepalen.
 
--Proof of concept -> CD, DVD, and Blu-Ray Disc Diffraction with a Laser Ray Box Alan J. DeWeerd
+Om vervolgens het golflengteverschil tussen twee pieken te berekenen gebruiken we de volgende formule:
+\begin{equation}
+    \Delta\lambda = \frac{\cos(u)}{mN}\Delta u
+\end{equation}
+$\Delta u$ berekenen we uit de afstand van de spectraallijnen op de camera en de brandpuntsafstand van $f_2$, volgens $\Delta u \approx \frac{\Delta s}{f_2}$, waarbij $\Delta s$ de afstand tussen de spectraallijnen is volgens de camera. \\
 
--Hoe wij data gaan analyseren -> met de ruwe data en gemeten constantes (d, m, N, i en u$_m$ en $\Delta u$) 
+
+Een onderzoek door C. Buil \cite{proofofconcept}, waarin gekeken wordt naar het oplossend vermogen van een spectrograaf, laat zien dat de gekozen brandpuntsafstanden $f_1$ en $f_2$ significante invloed heeft op $R_{exp}$. Buil stelt vast dat bijvoorbeeld een hoge verhouding $f_1$/$f_2$ betere resultaten heeft dan dat ze gelijk aan elkaar zijn. Voor een monochromator, wat qua opstelling vergelijkbaar is aan een spectrograaf, zou hetzelfde verwacht kunnen worden.
+
+Om de data te analyseren worden eerst de onzekerheden u($\lambda$) en u($\Delta\lambda$) berekend via de calculusmethode, waarmee door wordt verwerkt om u($R_{exp}$) te krijgen. De golflengtes van de spectraallijnen worden verticaal geplot met de orde $m$ horizontaal, en vergeleken met hun verwachte waarden uit de literatuur. Dit zal aantonen of de ordes correct geïdentificeerd zijn, en of onze metingen van $\lambda$ betrouwbaar zijn. Als laatste zal een strijdigheidsanalyse bepalen of $R_{exp}$ dichtbij genoeg is gekomen tot $R_{theor}$ of niet.
 
 \section*{Tijdspad}
-Beschrijving van het tijdspad:
+%Beschrijving van het tijdspad:
 
-Presenteer hier het voorgestelde tijdspad: welke activiteiten wil je wanneer hebben uitgevoerd. Wat zijn de ‘zachte’ deadlines en wat zijn de harde deadlines.
-
-
-Soft deadline: voor donderdag, 11 vragen labjournaal, nog extra bronnen zoeken en op basis daarvan theorie en uitvoering schrijven.
-Donderdag Tralieconstante cd uitrekenen
+%Presenteer hier het voorgestelde tijdspad: welke activiteiten wil je wanneer hebben uitgevoerd. Wat zijn de ‘zachte’ deadlines en wat zijn de harde deadlines.
+\begin{itemize}
+\item donderdag 7 januari (hard): 1ste meetdag, labjournaal code werkende gemaakt voor aanvang ruwe data, voor de spectraallijnen de hoeken $\alpha$, $\phi$ en $u$ en orde $m$ noteren, stel vast wat de bundel-, spleet- en pixelbreedtes $W$, $s$ en $p$ zijn, herhaal voor verschillende opstellingen van lenzen.
+\item maandag 11 januari (zacht): begin gemaakt met het verslag, introductie en theorie, data analyse van eerste meetdag maken in labjournaal.
+\item donderdag 14 januari (hard): 2de meetdag, nieuwe metingen maken voor betrouwbaardere resultaten met verschillende lensopstellingen, mogelijke fouten van 1ste meetdag verbeteren.
+\item maandag 18 januari (zacht): labjournaal volledige data analyse, discussie en conclusie afmaken, data analyse in verslag schrijven.
+\item vrijdag 22 januari (hard): discussie, conclusie en abstract geschreven, verslag inleveren.
+\end{itemize}
+%[deze onderstaande deadlines zijn voor onze eigen gebruik nu maar de tijdspad hoort over het experiment zelf te gaan, niet het onderzoeksvoorstel]
+%Soft deadline: voor donderdag, 11 vragen labjournaal, nog extra bronnen zoeken en op basis daarvan theorie en uitvoering schrijven.
+%Donderdag Tralieconstante cd uitrekenen
 
 \section*{Veiligheid}
-Veiligheidsaspecten:
+%Veiligheidsaspecten:
 
-Voorafgaand aan het experiment moet er een veiligheidsanalyse uitgevoerd worden: Wat zijn risico’s die naar voren komen? Hoe kunnen die risico’s verkleind worden?
-
-
-
-
-
-
-
-
-
-
-
-
-\section{Ai draft}
-\section*{Wetenschappelijke samenvatting}
-
-Een tralie-monochromator scheidt twee spectraallijnen alleen als hun golflengteverschil groter is dan $\Delta\lambda = \lambda/R$. De theorie geeft als bovengrens $R_{\mathrm{theor}} = m\Ntot$, met $m$ de orde en $\Ntot$ het aantal belichte tralielijnen. In de praktijk is het gemeten $R$ kleiner, maar welke factor dan de grens bepaalt, is niet vanzelfsprekend. Wij onderzoeken hoe het gemeten oplossend vermogen afhangt van de orde $m$, het aantal belichte lijnen en de breedte van de ingangsspleet, en vergelijken dat met $m\Ntot$.
-
-We gebruiken de monochromatoropstelling met een Na-lamp en een Hg-lamp. Het Na-doublet (589,0 en 589,6\,nm) vraagt $R \approx 990$, de gele Hg-lijnen (577,0 en 579,1\,nm) vragen $R \approx 275$. Met een verstelbaar diafragma direct voor het tralie stellen we de bundelbreedte $W$ in, en daarmee $\Ntot = NW$. We vergelijken tralies van 300 en 600 lijnen/mm met een stukje cd (ongeveer 625 lijnen/mm). De camera legt het lijnprofiel vast: de intensiteit als functie van de positie dwars op de lijn. Uit de breedte van dat profiel volgt de kleinste scheidbare $\delta\lambda$ en daarmee $R_{\mathrm{gemeten}} = \lambda/\delta\lambda$.
-
-Een Python-simulatie berekent het verwachte lijnprofiel uit drie bijdragen: de diffractie aan het belichte deel van het tralie, het beeld van de spleet en de pixelgrootte. Zo voorspellen we bij welke $W$ en spleetbreedte $s$ het doublet net gescheiden wordt.
-
-We verwachten dat $R$ evenredig is met $mW$ zolang de bundel smal is, en dat $R$ bij brede bundels afvlakt op een plateau dat door de spleet en de camera wordt bepaald. Voor de cd verwachten we een lager $R$, door een minder regelmatige spoorafstand en een niet volmaakt vlak oppervlak.
-
-\section*{Beschrijving van het voorgestelde onderzoek}
-
-\paragraph{Onderzoeksvraag.} Hoe hangt het gemeten oplossend vermogen $R = \lambda/\delta\lambda$ van een tralie-monochromator af van de orde $m$, het aantal belichte tralielijnen $\Ntot$ en de spleetbreedte $s$, en wanneer bereikt het de theoretische grens $m\Ntot$?
-
-\paragraph{Theorie.} Een lijn op de camera heeft een eindige breedte door drie bijdragen. Elk geeft een eigen grens aan $R$:
-\begin{equation}
-R_{\mathrm{diff}} = m N W, \qquad
-R_{\mathrm{spleet}} \approx \frac{m N f_1 \lambda}{s}, \qquad
-R_{\mathrm{pixel}} \approx \frac{m N f_2 \lambda}{p}.
-\end{equation}
-Hierin is $N$ het aantal lijnen per mm, $W$ de bundelbreedte op het tralie, $f_1$ en $f_2$ de brandpuntsafstanden en $p$ de pixelgrootte (cos-factoren weggelaten). Met de volle bundel ($W \approx 25$\,mm) is $m\Ntot \approx 15\,000$, dus dan begrenzen de spleet en de camera $R$, niet het tralie. Daarom maken we $W$ klein en instelbaar. De kleinste bijdrage bepaalt $R$; de simulatie combineert ze exact door convolutie.
-
-\paragraph{Opstelling.} De standaard monochromatoropstelling: lamp, ingangsspleet in het brandpunt van $f_1$, tralie op draaitafel, $f_2$ en de Thorlabs-camera in het brandvlak. Nieuw is een verstelbaar diafragma (tweede spleet) direct voor het tralie, evenwijdig aan de tralielijnen. Daarmee is $\Ntot = NW$. $W$ meten we met een schuifmaat, $s$ met de micrometer van de spleet. Beide kalibreren we met de diffractie van de uitlijnlaser.
-
-\paragraph{Proof of concept.} Met $f_1 = f_2 = 200$\,mm (aanname) gelden de voorspellingen in tabel~\ref{tab:poc}.
-
-\begin{table}[h]
-\centering
-\caption{Voorspelde kritische bundelbreedte $W_{\mathrm{krit}}$ en afstand van het Na-doublet op de camera ($f_2 = 200$\,mm).}
-\label{tab:poc}
-\begin{tabular}{lcccc}
-\toprule
-Tralie & $m$ & $W_{\mathrm{krit}}$ Na (mm) & $W_{\mathrm{krit}}$ Hg-geel (mm) & Afstand doublet (\textmu m) \\
-\midrule
-300 lijnen/mm & 1 & 3,3 & 0,92 & 36 \\
-300 lijnen/mm & 2 & 1,6 & 0,46 & 72 \\
-600 lijnen/mm & 1 & 1,6 & 0,46 & 72 \\
-600 lijnen/mm & 2 & 0,82 & 0,23 & 143 \\
-cd ($\sim$625/mm) & 1 & 1,6 & 0,44 & 75 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-De kritische bundelbreedtes liggen tussen 0,2 en 3,3\,mm en zijn met een spleet goed in te stellen. Het doublet ligt 7 tot 28 pixels uit elkaar (bij $p = 5{,}2$\um), dus de camera kan het meten. De spleet moet dan wel smaller zijn dan ongeveer 36\um\ (300/mm, $m = 1$) tot 72\um\ (600/mm, $m = 1$).
-
-\paragraph{Meetplan.} Per instelling maken we drie opnames (tabel~\ref{tab:meetplan}).
-
-\begin{table}[h]
-\centering
-\caption{Meetseries.}
-\label{tab:meetplan}
-\small
-\begin{tabularx}{\textwidth}{lXlXl}
-\toprule
-Serie & Wat varieert & Wat vast staat & Lijnen & Opnames \\
-\midrule
-A: bundelbreedte & $W$ in 7 stappen, 0,3 tot 6\,mm & $s \approx 20$\um & Na en Hg; 300 en 600/mm; $m = 1, 2$ & 84 per lamp \\
-B: spleetbreedte & $s$ in 6 stappen, 20 tot 200\um & volle bundel & Na en Hg; 600/mm; $m = 1$ & 36 \\
-C: cd & $W$ in 4 stappen & $s \approx 20$\um & Na; $m = 1$ (en 2) & 12 tot 24 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Een opname met aflezing kost ongeveer 2 minuten, dus de opnames samen kosten ruim 7 uur. Tralie wisselen en opnieuw uitlijnen kost ongeveer 45 minuten per keer. De cd ijken we eerst met de laser ($d$ uit de eerste-orde hoek). We gebruiken een hele cd met een masker, zodat we niet hoeven te knippen; het belichte stuk is klein genoeg om vlak te zijn.
-
-\paragraph{Analyse.} Per opname middelen we de pixelrijen over de lijnhoogte tot een profiel $I(x)$. We kalibreren de dispersie in de opstelling zelf met de bekende afstand van de gele Hg-lijnen (2,11\,nm). Zo valt de onzekerheid in $f_2$ weg. Op het profiel fitten we (\texttt{scipy curve\_fit}) het gesimuleerde model van twee lijnen met vaste golflengteverhouding; vrije parameters zijn positie, amplitude en breedte. Uit de gefitte breedte volgt $\delta\lambda$ en $R_{\mathrm{gemeten}}$. De onzekerheid komt uit de fit en de spreiding over de drie herhalingen. Daarnaast bepalen we de dipdiepte tussen de twee pieken; bij een dip onder 81\,\% van het maximum noemen we het doublet gescheiden (Rayleigh-criterium).
-
-We plotten $R_{\mathrm{gemeten}}$ tegen $mNW$ voor alle tralies en ordes in \'e\'en figuur. Bij kleine $W$ verwachten we een rechte lijn door de oorsprong met helling 1 (Rayleigh); die helling toetsen we met een gewogen lineaire fit en een $\chi^2$-test. Het plateau bij grote $W$ vergelijken we met de voorspelde $R_{\mathrm{spleet}}$ uit serie B.
-
-\paragraph{Simulatie.} In Python berekenen we het lijnprofiel als de traliefunctie $\left[\sin(\Ntot\delta/2)/\sin(\delta/2)\right]^2$, met $\delta$ het faseverschil tussen naburige lijnen. Dat profiel convolueren we met het spleetbeeld (breedte $s f_2/f_1$) en integreren we over de pixels. Voor Na tellen we twee lijnen op met intensiteitsverhouding D2\,:\,D1 $\approx$ 2\,:\,1. De simulatie levert de voorspelde $W_{\mathrm{krit}}$ en $s_{\mathrm{krit}}$, en het model voor de fit.
-
-\paragraph{Verwacht resultaat.} Een grafiek van $R$ tegen $mNW$ met een lineair, diffractiebegrensd deel en een plateau, plus de grens $W_{\mathrm{krit}}$ waarbij het Na-doublet zichtbaar splitst. Voor de cd verwachten we dezelfde trend met een lager plateau.
-
-\section*{Tijdspad}
-
-Harde deadlines zijn het voorstel op 20 december en het eindverslag op de vrijdag voor week 5. De exacte TU-dagen vullen we in uit het rooster op Brightspace.
-
-\begin{center}
-\small
-\begin{tabularx}{\textwidth}{lXl}
-\toprule
-Wanneer & Activiteit & Deadline \\
-\midrule
-14--18 dec & Simulatie v1 ($W_{\mathrm{krit}}$, $s_{\mathrm{krit}}$); proefmeting: past een diafragma voor het tralie, hoe ziet het doublet eruit op de camera & Zacht: voorstel af 18 dec \\
-20 dec & Voorstel inleveren & Hard \\
-TU-dag 1 & Uitlijnen met laser, $W$ en $s$ ijken, serie B & Zacht: serie B geanalyseerd \\
-TU-dag 2 & Serie A met 600 lijnen/mm, Na en Hg, $m = 1$ en 2 & \\
-TU-dag 3 & Serie A met 300 lijnen/mm; cd ijken met laser, serie C & Zacht: alle ruwe data binnen \\
-TU-dag 4 & Reserve: mislukte of afwijkende metingen herhalen; analyse en fits & \\
-Daarna & Draft schrijven (RevTeX), peer feedback verwerken & Draft volgens rooster \\
-Vrijdag v\'o\'or week 5 & Eindverslag inleveren & Hard \\
-\bottomrule
-\end{tabularx}
-\end{center}
-
-\paragraph{Knelpunten en buffer.} Te weinig licht bij smalle spleet en smalle bundel kan langere belichtingstijden vragen; we plannen daarvoor TU-dag 4 als reserve. Als de cd geen bruikbaar spectrum geeft, vervalt serie C en blijft de hoofdvraag over. Uitlijnen na een traliewissel (circa 45 minuten) is in de dagplanning meegenomen. Extra meetmaandagen vragen we tijdig aan.
-
-\section*{Veiligheidsaspecten}
+%Voorafgaand aan het experiment moet er een veiligheidsanalyse uitgevoerd worden: Wat zijn risico’s die naar voren komen? Hoe kunnen die risico’s verkleind worden?
 
 \begin{center}
 \small
@@ -199,16 +138,16 @@ Vrijdag v\'o\'or week 5 & Eindverslag inleveren & Hard \\
 \toprule
 Risico & Maatregel \\
 \midrule
-Hete spectraallampen & Alleen aan de steel vastpakken, laten afkoelen voor verplaatsen, uitzetten als niet nodig \\
-UV-straling Hg-lamp, fel licht & Niet direct in de lamp of de spleet kijken; lamp afschermen; bundel alleen op scherm of camera \\
-Uitlijnlaser & Bundel niet op ooghoogte, geen reflecterende sieraden, nooit in de bundel of de reflectie van het tralie kijken \\
-Gebroken lamp (Hg of Na) & Niet aanraken, ruimte verlaten, direct de assistent waarschuwen \\
-Scherpe randen cd & Hele cd met masker gebruiken in plaats van knippen of breken \\
-Schade aan tralies en lenzen & Alleen aan de behuizing vastpakken, optisch vlak niet aanraken, componenten vastzetten op het breadboard \\
-Struikelen in verduisterde ruimte & Kabels langs de tafelrand, tafel opgeruimd, niets los op de rand \\
+Hete spectrale lampen & De lampen worden heet genoeg om brandwondingen te veroorzaken, houd alleen de steel van de lamp vast, ook wanneer de lampen uit zijn gezet \\
+UV-straling en fel licht & Kijk niet direct in de lamp, het kan leiden tot schade in de ogen, scherm de lamp af in de richtingen waar het licht niet hoort te gaan \\
+Beschadigende laser licht & Houd de laser niet op ooghoogte, geen reflecterende sieraden of horloge dragen, nooit direct in de laser of in de reflectie ervan op de tralie kijken \\
+Schade aan lamp en lenzen & Als de lamp of een lens breekt zullen er scherpe randen ontstaan, raak deze niet met de hand aan, een gebroken lamp kan ook gevaarlijke stoffen laten vrijkomen, evacueer dan de zaal \\
+Schade aan de tralie en lenzen & Pak de tralie en lenzen alleen aan de behuizing vast, anders worden ze snel onbruikbaar door vingerafdrukken en krassen \\
+Struikelen in verduisterde ruimte & Leg geen apparatuur op de grond of op de rand van een tafel, anders kan er gestruikeld worden of er tegenaan worden gebotst in het donker  \\
 \bottomrule
 \end{tabularx}
 \end{center}
+
 
 % ---------------------------------------------------------------
 % AANNAMES OM TE CONTROLEREN (niet inleveren, alleen voor ons):
@@ -221,5 +160,6 @@ Struikelen in verduisterde ruimte & Kabels langs de tafelrand, tafel opgeruimd, 
 % - welke dagen zijn TU-dagen, extra meten op maandag?
 % - woorden tellen: samenvatting max 300, beschrijving max 750
 % ---------------------------------------------------------------
-
+\bibliographystyle{unsrt}
+\bibliography{references}
 \end{document}
